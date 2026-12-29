@@ -1,0 +1,123 @@
+{
+  "title": "中文商品评论情感分析数据集（三源融合，三分类）",
+  "label_names": {
+    "0": "负面",
+    "1": "中性",
+    "2": "正面"
+  },
+  "sources": [
+    {
+      "name": "online_shopping_10_cats",
+      "desc": "中文电商 10 类商品评论（平板、水果、洗发水、衣服、酒店、计算机、书籍、手机、蒙牛、热水器），原始标注为 1 好评 / 0 差评，共 62,774 条",
+      "origin": "SophonPlus/ChineseNlpCorpus（GitHub 公开语料库），原始采集自京东/淘宝等公开商品评论",
+      "license": "公开学术/教学用途",
+      "label_rule": "1→正面(2)，0→负面(0)"
+    },
+    {
+      "name": "jd_mobile_phone_reviews",
+      "desc": "京东手机商品评论，含 1-5 星评分与情感标签（好评/中评/差评）",
+      "origin": "Kaggle: baomu123/jd-mobile-phone-reviews-and-consumer-purchase（整理自 lianhongbin/jd-com-mobile-phone-reviews）",
+      "license": "公开数据集，教学研究用途",
+      "label_rule": "4-5 星→好评(2)，3 星→中评(1)，1-2 星→差评(0)；剔除附带的 2,323 条 10-cats 通用评论避免重复"
+    },
+    {
+      "name": "earphone_sentiment",
+      "desc": "电商耳机品类用户评论，人工标注情感极性 -1/0/1 及评价主题",
+      "origin": "Gitee: WACYii/earphone_sentiment（阿里云天池公开数据集 195234）",
+      "license": "公开数据集，教学研究用途",
+      "label_rule": "1→正面(2)，0→中性(1)，-1→负面(0)"
+    }
+  ],
+  "cleaning": {
+    "raw": {
+      "online_shopping_10_cats": {
+        "rows": 62774,
+        "md5": "e83a1e7b83fecb6df2673a914e167c70"
+      },
+      "jd_mobile_phone_reviews": {
+        "rows": 20000,
+        "md5": "6d4756b540a0216a141980b836d85999",
+        "kept_after_source_filter": 17677
+      },
+      "earphone_sentiment": {
+        "rows": 17176,
+        "md5": "070d9c204edf6d947de03fb41b7a5516"
+      }
+    },
+    "raw_total": 97627,
+    "drop_too_short": 26,
+    "drop_boilerplate": 111,
+    "drop_label_conflict_rows": 49,
+    "label_conflict_unique_texts": 23,
+    "drop_duplicates": 629,
+    "clean_total": 96812,
+    "label_distribution": {
+      "负面": 32292,
+      "中性": 12696,
+      "正面": 51824
+    },
+    "source_distribution": {
+      "online_shopping_10_cats": 62687,
+      "jd_mobile_phone_reviews": 17274,
+      "earphone_sentiment": 16851
+    },
+    "source_label_crosstab": {
+      "中性": {
+        "earphone_sentiment": 11932,
+        "jd_mobile_phone_reviews": 764,
+        "online_shopping_10_cats": 0
+      },
+      "正面": {
+        "earphone_sentiment": 4331,
+        "jd_mobile_phone_reviews": 15814,
+        "online_shopping_10_cats": 31679
+      },
+      "负面": {
+        "earphone_sentiment": 588,
+        "jd_mobile_phone_reviews": 696,
+        "online_shopping_10_cats": 31008
+      }
+    },
+    "length": {
+      "mean": 55.5,
+      "median": 35,
+      "p90": 116,
+      "p99": 327,
+      "max": 4586
+    },
+    "splits": {
+      "train": {
+        "size": 77450,
+        "label_distribution": {
+          "负面": 25834,
+          "中性": 10156,
+          "正面": 41460
+        }
+      },
+      "val": {
+        "size": 9681,
+        "label_distribution": {
+          "负面": 3229,
+          "中性": 1270,
+          "正面": 5182
+        }
+      },
+      "test": {
+        "size": 9681,
+        "label_distribution": {
+          "负面": 3229,
+          "中性": 1270,
+          "正面": 5182
+        }
+      }
+    },
+    "split_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "split_seed": 42,
+  "split_ratio": "train:val:test = 80:10:10（按标签分层抽样）",
+  "generated_by": "src/prepare_data.py"
+}
