@@ -1,0 +1,57 @@
+{
+  "raw_total": 97627,
+  "drop_too_short": 26,
+  "drop_boilerplate": 111,
+  "drop_label_conflict_rows": 49,
+  "label_conflict_unique_texts": 23,
+  "drop_duplicates": 629,
+  "clean_total": 96812,
+  "label_distribution": {
+    "负面": 32292,
+    "中性": 12696,
+    "正面": 51824
+  },
+  "source_distribution": {
+    "online_shopping_10_cats": 62687,
+    "jd_mobile_phone_reviews": 17274,
+    "earphone_sentiment": 16851
+  },
+  "length": {
+    "mean": 55.5,
+    "median": 35,
+    "p90": 116,
+    "p99": 327,
+    "max": 4586
+  },
+  "splits": {
+    "train": {
+      "size": 77450,
+      "label_distribution": {
+        "负面": 25834,
+        "中性": 10156,
+        "正面": 41460
+      }
+    },
+    "val": {
+      "size": 9681,
+      "label_distribution": {
+        "负面": 3229,
+        "中性": 1270,
+        "正面": 5182
+      }
+    },
+    "test": {
+      "size": 9681,
+      "label_distribution": {
+        "负面": 3229,
+        "中性": 1270,
+        "正面": 5182
+      }
+    }
+  },
+  "split_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  }
+}
